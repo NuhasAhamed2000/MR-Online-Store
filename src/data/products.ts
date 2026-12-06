@@ -1,0 +1,145 @@
+import { Category, Product } from '../types';
+
+export const CATEGORIES: Category[] = [
+  'All',
+  'Relay & Wired',
+  'Plug & Play',
+  'Fleet & Pro',
+  'Fuel Monitoring',
+];
+
+export const FREE_SHIPPING_THRESHOLD = 15000;
+export const EXPRESS_SHIPPING_FEE = 1000;
+
+export const PROMO_CODES: Record<string, { rate: number; label: string }> = {
+  MR10: { rate: 0.1, label: '10% off storewide' },
+  WELCOME15: { rate: 0.15, label: '15% off first order' },
+};
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 'fleeticc-1r',
+    name: 'Fleeticc 1R GPS Tracker',
+    subtitle: 'Universal relay tracker • 1st year subscription free',
+    category: 'Relay & Wired',
+    price: 9000,
+    rating: 4.8,
+    reviewCount: 164,
+    badge: 'TRCSL Approved',
+    image: '/images/fleeticc/1R-1.png',
+    inStock: true,
+    stockCount: 25,
+    featured: true,
+    description:
+      'Universal vehicle relay GPS tracker with emergency positioning and real-time tracking (3–10s updates). Includes 1st-year Fleeticc cloud platform subscription free (Rs. 2,000/year thereafter) and built-in 4–5 hour backup battery. Optional professional installation available (+Rs. 2,500).',
+    variants: [{ name: 'Matte Black Relay Unit', hex: '#1C1C1C' }],
+    sizes: ['Hardware + 1st Year Sub Free', 'DIY Kit'],
+    specs: [
+      { label: 'Tracking Updates', value: 'Real-time (Every 3–10s)' },
+      { label: 'Backup Battery', value: '4–5 Hours (Power Cut Alert)' },
+      { label: 'Platform Subscription', value: '1st Year Free (Rs. 2,000/yr after)' },
+      { label: 'Installation', value: 'Optional +Rs. 2,500 Islandwide' },
+      { label: 'Approval', value: 'TRCSL Approved Hardware' },
+    ],
+  },
+  {
+    id: 'fleeticc-5r',
+    name: 'Fleeticc 5R GPS Tracker',
+    subtitle: 'Versatile multi-vehicle tracker • 1st year subscription free',
+    category: 'Relay & Wired',
+    price: 14000,
+    rating: 4.8,
+    reviewCount: 128,
+    badge: 'Popular Choice',
+    image: '/images/fleeticc/VT05R-3.png',
+    inStock: true,
+    stockCount: 18,
+    featured: true,
+    description:
+      'Versatile GPS tracking solution built for robust performance across cars, vans, delivery vehicles, and commercial fleets. Features live map positioning, geofence alerts, speed & harsh-braking reports, 3-month route playback, and 1st-year platform access free.',
+    variants: [{ name: 'Industrial Charcoal', hex: '#2B2E33' }],
+    sizes: ['Hardware + 1st Year Sub Free', 'Fleet Multi-Unit Pack'],
+    specs: [
+      { label: 'Vehicle Support', value: 'Cars, Vans, Lorries & Bikes' },
+      { label: 'Alerts & Zones', value: 'Geofencing, Speed & Idle Alerts' },
+      { label: 'Route History', value: '3 Months Playback & Exports' },
+      { label: 'Backup Battery', value: '4–5 Hours Internal Backup' },
+      { label: 'Installation', value: 'Optional +Rs. 2,500 Islandwide' },
+    ],
+  },
+  {
+    id: 'fleeticc-8r',
+    name: 'Fleeticc 8R GPS Tracker',
+    subtitle: 'GPS + BDS dual positioning • SOS & remote engine cut-off',
+    category: 'Fleet & Pro',
+    price: 16500,
+    rating: 4.9,
+    reviewCount: 215,
+    badge: 'Best Seller',
+    image: '/images/fleeticc/VT08R-3.png',
+    inStock: true,
+    stockCount: 14,
+    featured: true,
+    description:
+      'Advanced professional vehicle tracker tailored for serious security and commercial fleet management. Equipped with GPS + BDS dual positioning, SOS panic button, voice monitoring, and remote engine stop/restore via the Fleeticc web & mobile app.',
+    variants: [{ name: 'Pro Matte Black', hex: '#18191B' }],
+    sizes: ['Hardware + 1st Year Sub Free'],
+    specs: [
+      { label: 'Positioning', value: 'GPS + BDS Dual Satellite' },
+      { label: 'Security Features', value: 'SOS Panic Button & Remote Immobilizer' },
+      { label: 'Audio', value: 'Voice Monitoring Support' },
+      { label: 'Platform Subscription', value: '1st Year Free (Rs. 2,000/yr after)' },
+      { label: 'Installation', value: 'Optional +Rs. 2,500 Islandwide' },
+    ],
+  },
+  {
+    id: 'fleeticc-obd',
+    name: 'Fleeticc OBD GPS Tracker',
+    subtitle: 'Plug & play OBD-II • No installation fee',
+    category: 'Plug & Play',
+    price: 14500,
+    rating: 4.9,
+    reviewCount: 192,
+    badge: 'No Install Fee',
+    image: '/images/fleeticc/OBD-3.png',
+    inStock: true,
+    stockCount: 22,
+    featured: true,
+    description:
+      'Simple plug-and-play OBD-II GPS tracker—just plug directly into your vehicle’s OBD port with zero complex wiring or installation fee. Includes speed & stops history tracking, offline data storage, live web/mobile app tracking, and 1st-year subscription free.',
+    variants: [{ name: 'Compact Black OBD-II', hex: '#232528' }],
+    sizes: ['Plug & Play OBD-II (No Install Fee)'],
+    specs: [
+      { label: 'Setup', value: 'Plug & Play OBD-II Port (DIY)' },
+      { label: 'Installation Fee', value: 'Free (No Wiring Required)' },
+      { label: 'Storage', value: 'Offline Data Buffer + Cloud Sync' },
+      { label: 'Tracking', value: 'Speed, Stops & Route Playback' },
+      { label: 'Platform Subscription', value: '1st Year Free (Rs. 2,000/yr after)' },
+    ],
+  },
+  {
+    id: 'fleeticc-5l-fuel',
+    name: 'Fleeticc 5L GPS Tracker - Fuel',
+    subtitle: '4G LTE GS10G + Escort TD-600 digital fuel sensor • Install included',
+    category: 'Fuel Monitoring',
+    price: 100000,
+    rating: 5.0,
+    reviewCount: 78,
+    badge: 'Install Included',
+    image: '/images/fleeticc/5L-1.png',
+    inStock: true,
+    stockCount: 6,
+    featured: true,
+    description:
+      'Enterprise fleet fuel monitoring bundle combining the Fleeticc GS10G 4G LTE CAT4 GPS/BDS/GLONASS tracker with an Escort TD-600 digital fuel sensor over RS-485. Features remote petrol/power cut-off, OTA firmware updates, live fuel-level & theft alerts, with professional installation and 1st-year subscription included.',
+    variants: [{ name: 'GS10G + Escort TD-600 Kit', hex: '#34383E' }],
+    sizes: ['Complete Kit (Installation Included)'],
+    specs: [
+      { label: 'Hardware Bundle', value: 'Fleeticc GS10G + Escort TD-600' },
+      { label: 'Connectivity', value: '4G LTE CAT4 • RS-485 Digital Fuel' },
+      { label: 'Satellite', value: 'GPS / BDS / GLONASS' },
+      { label: 'Controls', value: 'Remote Fuel/Power Cut-Off & OTA' },
+      { label: 'Installation & Sub', value: 'Installation + 1st Year Sub Included' },
+    ],
+  },
+];
