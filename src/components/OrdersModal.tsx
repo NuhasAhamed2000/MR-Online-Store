@@ -67,7 +67,7 @@ export function OrdersModal({ orders, onClose }: OrdersModalProps) {
                         height: 'fit-content',
                       }}
                     >
-                      Confirmed
+                      {order.syncedToCloud ? 'Synced to Firebase' : 'Confirmed'}
                     </span>
                   </div>
 

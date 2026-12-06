@@ -10,6 +10,7 @@ import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { CATEGORIES, PRODUCTS, PROMO_CODES } from './data/products';
+import { trackStoreEvent } from './lib/firebase';
 import { CartItem, Category, OrderRecord, Product, SortOption } from './types';
 
 function loadStorage<T>(key: string, fallback: T): T {
@@ -112,6 +113,12 @@ export default function App() {
       ];
     });
     showToast(`Added ${product.name} to cart`);
+    void trackStoreEvent('add_to_cart', {
+      item_id: product.id,
+      item_name: product.name,
+      value: product.price * quantity,
+      currency: 'LKR',
+    });
   };
 
   const updateCartQty = (key: string, delta: number) => {
@@ -131,6 +138,9 @@ export default function App() {
       const exists = prev.includes(productId);
       const next = exists ? prev.filter((id) => id !== productId) : [...prev, productId];
       showToast(exists ? 'Removed from saved items' : 'Saved to wishlist');
+      if (!exists) {
+        void trackStoreEvent('add_to_wishlist', { item_id: productId });
+      }
       return next;
     });
   };
@@ -281,7 +291,15 @@ export default function App() {
                     product={product}
                     isWishlisted={wishlist.includes(product.id)}
                     onToggleWishlist={toggleWishlist}
-                    onOpenDetail={setSelectedProduct}
+                    onOpenDetail={(p) => {
+                      setSelectedProduct(p);
+                      void trackStoreEvent('view_item', {
+                        item_id: p.id,
+                        item_name: p.name,
+                        value: p.price,
+                        currency: 'LKR',
+                      });
+                    }}
                     onQuickAdd={(p, variantIndex) => addToCart(p, variantIndex)}
                   />
                 ))}
@@ -337,6 +355,10 @@ export default function App() {
           onCheckout={() => {
             setCartOpen(false);
             setCheckoutOpen(true);
+            void trackStoreEvent('begin_checkout', {
+              value: cart.reduce((sum, i) => sum + i.price * i.quantity, 0),
+              currency: 'LKR',
+            });
           }}
           onClose={() => setCartOpen(false)}
         />

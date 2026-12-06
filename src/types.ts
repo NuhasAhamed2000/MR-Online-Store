@@ -64,4 +64,5 @@ export interface OrderRecord {
   discount: number;
   shippingCost: number;
   total: number;
+  syncedToCloud?: boolean;
 }

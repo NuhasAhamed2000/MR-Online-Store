@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, CreditCard, Lock, Truck, X } from 'lucide-react';
 import { EXPRESS_SHIPPING_FEE, FREE_SHIPPING_THRESHOLD, PROMO_CODES } from '../data/products';
+import { saveOrderToFirestore, trackStoreEvent } from '../lib/firebase';
 import { CartItem, OrderRecord } from '../types';
 import { formatLKR } from '../utils/currency';
 
@@ -26,6 +27,7 @@ export function CheckoutModal({
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'cod'>('card');
   const [cardLast4, setCardLast4] = useState('4242');
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -37,8 +39,9 @@ export function CheckoutModal({
     shippingMethod === 'express' && !qualifiesFree ? EXPRESS_SHIPPING_FEE : 0;
   const total = discountedSubtotal + shippingCost;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     if (!customerName.trim() || !email.trim() || !address.trim() || !city.trim() || !postalCode.trim()) {
       setError('Please complete all shipping fields before placing your order.');
       return;
@@ -48,7 +51,10 @@ export function CheckoutModal({
       return;
     }
 
-    const order: OrderRecord = {
+    setSubmitting(true);
+    setError(null);
+
+    const baseOrder: OrderRecord = {
       id: `MR-${Math.floor(10000 + Math.random() * 90000)}`,
       createdAt: new Date().toLocaleString(),
       customerName: customerName.trim(),
@@ -65,9 +71,17 @@ export function CheckoutModal({
       total,
     };
 
-    setError(null);
-    setConfirmedOrder(order);
-    onCompleteOrder(order);
+    const syncedToCloud = await saveOrderToFirestore(baseOrder);
+    void trackStoreEvent('purchase', {
+      transaction_id: baseOrder.id,
+      value: baseOrder.total,
+      currency: 'LKR',
+    });
+
+    const finalOrder: OrderRecord = { ...baseOrder, syncedToCloud };
+    setSubmitting(false);
+    setConfirmedOrder(finalOrder);
+    onCompleteOrder(finalOrder);
   };
 
   return (
@@ -99,7 +113,8 @@ export function CheckoutModal({
               </h2>
               <p style={{ margin: '0 0 1.35rem', color: 'var(--ink-secondary)' }}>
                 Order <strong>{confirmedOrder.id}</strong> has been placed. A confirmation summary
-                has been saved for <strong>{confirmedOrder.email}</strong>.
+                has been saved for <strong>{confirmedOrder.email}</strong>
+                {confirmedOrder.syncedToCloud ? ' and synced to Firebase.' : '.'}
               </p>
 
               <div
@@ -368,8 +383,8 @@ export function CheckoutModal({
                   </div>
                 </div>
 
-                <button type="submit" className="btn btn-accent" style={{ width: '100%' }}>
-                  Place Order • {formatLKR(total)}
+                <button type="submit" className="btn btn-accent" style={{ width: '100%' }} disabled={submitting}>
+                  {submitting ? 'Placing Order...' : `Place Order • ${formatLKR(total)}`}
                 </button>
               </div>
             </form>

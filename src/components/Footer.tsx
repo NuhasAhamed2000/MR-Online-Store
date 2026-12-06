@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CATEGORIES, FREE_SHIPPING_THRESHOLD } from '../data/products';
+import { subscribeNewsletterToFirestore, trackStoreEvent } from '../lib/firebase';
 import { Category } from '../types';
 import { formatLKR } from '../utils/currency';
 
@@ -11,13 +12,16 @@ interface FooterProps {
 export function Footer({ onSelectCategory, onNotify }: FooterProps) {
   const [email, setEmail] = useState('');
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !email.includes('@')) {
+    const cleaned = email.trim();
+    if (!cleaned || !cleaned.includes('@')) {
       onNotify('Please enter a valid email address.');
       return;
     }
     setEmail('');
+    await subscribeNewsletterToFirestore(cleaned);
+    void trackStoreEvent('generate_lead', { method: 'newsletter' });
     onNotify('Subscribed! Use code WELCOME15 for 15% off.');
   };
 
